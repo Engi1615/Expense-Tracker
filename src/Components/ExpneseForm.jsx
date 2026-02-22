@@ -9,6 +9,7 @@ export function ExpneseForm({ setExpense }) {
       };
       return [...prevState, updatedUserData];
     });
+    event.target.reset();
   };
 
   const getFormData = (event) => {
