@@ -1,38 +1,23 @@
 import { useState } from "react";
 
-export function ExpneseForm({ setExpense }) {
-  const [title, setTitle] = useState();
-  const [category, setCategory] = useState();
-  const [amount, setAmount] = useState();
+export function ExpneseForm({ setExpenses }) {
+  const [expense, setExpense] = useState({
+    title: "",
+    category: "",
+    amount: "",
+  });
   const handleForm = (event) => {
     event.preventDefault();
-    const expense = {
-      title,
-      category,
-      amount,
-      id: crypto.randomUUID(),
-    };
-
-    setExpense((previousState) => [...previousState, expense]);
-    // const userData = getFormData(event);
-    // setExpense((prevState) => {
-    //   const updatedUserData = {
-    //     ...userData,
-    //     id: crypto.randomUUID(),
-    //   };
-    //   return [...prevState, updatedUserData];
-    // });
-    event.target.reset();
+    setExpenses((prevstate) => [
+      ...prevstate,
+      { ...expense, id: crypto.randomUUID() },
+    ]);
+    setExpense({
+      title: "",
+      category: "",
+      amount: "",
+    });
   };
-
-  // const getFormData = (event) => {
-  //   const formData = new FormData(event.target).entries();
-  //   const userData = {};
-  //   for (const [key, value] of formData) {
-  //     userData[key] = value;
-  //   }
-  //   return userData;
-  // };
   return (
     <>
       <form className="expense-form" onSubmit={handleForm}>
@@ -41,8 +26,13 @@ export function ExpneseForm({ setExpense }) {
           <input
             id="title"
             name="title"
-            value={title}
-            onChange={(event) => setTitle(event.target.value)}
+            value={expense.title}
+            onChange={(event) =>
+              setExpense((prevstate) => ({
+                ...prevstate,
+                title: event.target.value,
+              }))
+            }
           />
         </div>
         <div className="input-container">
@@ -50,8 +40,13 @@ export function ExpneseForm({ setExpense }) {
           <select
             className="Dropdown-Category"
             name="category"
-            value={category}
-            onChange={(event) => setCategory(event.target.value)}
+            value={expense.category}
+            onChange={(event) =>
+              setExpense((prevstate) => ({
+                ...prevstate,
+                category: event.target.value,
+              }))
+            }
           >
             <option value="" hidden>
               All
@@ -68,8 +63,13 @@ export function ExpneseForm({ setExpense }) {
           <input
             id="amount"
             name="amount"
-            value={amount}
-            onChange={(event) => setAmount(event.target.value)}
+            value={expense.amount}
+            onChange={(event) =>
+              setExpense((prevstate) => ({
+                ...prevstate,
+                amount: event.target.value,
+              }))
+            }
           />
         </div>
         <button className="add-btn">Add</button>
