@@ -6,8 +6,15 @@ export function ExpneseForm({ setExpenses }) {
     category: "",
     amount: "",
   });
+  const handleChange = (event) => {
+    setExpense((prevstate) => ({
+      ...prevstate,
+      [event.target.id]: event.target.value,
+    }));
+  };
   const handleForm = (event) => {
     event.preventDefault();
+
     setExpenses((prevstate) => [
       ...prevstate,
       { ...expense, id: crypto.randomUUID() },
@@ -27,12 +34,7 @@ export function ExpneseForm({ setExpenses }) {
             id="title"
             name="title"
             value={expense.title}
-            onChange={(event) =>
-              setExpense((prevstate) => ({
-                ...prevstate,
-                title: event.target.value,
-              }))
-            }
+            onChange={handleChange}
           />
         </div>
         <div className="input-container">
@@ -41,12 +43,7 @@ export function ExpneseForm({ setExpenses }) {
             className="Dropdown-Category"
             name="category"
             value={expense.category}
-            onChange={(event) =>
-              setExpense((prevstate) => ({
-                ...prevstate,
-                category: event.target.value,
-              }))
-            }
+            onChange={handleChange}
           >
             <option value="" hidden>
               All
@@ -64,12 +61,7 @@ export function ExpneseForm({ setExpenses }) {
             id="amount"
             name="amount"
             value={expense.amount}
-            onChange={(event) =>
-              setExpense((prevstate) => ({
-                ...prevstate,
-                amount: event.target.value,
-              }))
-            }
+            onChange={handleChange}
           />
         </div>
         <button className="add-btn">Add</button>
