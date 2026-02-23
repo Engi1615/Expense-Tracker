@@ -1,30 +1,23 @@
-import { useState } from "react";
+import { useRef } from "react";
 
 export function ExpneseForm({ setExpenses }) {
-  const [expense, setExpense] = useState({
-    title: "",
-    category: "",
-    amount: "",
-  });
-  const handleChange = (event) => {
-    setExpense((prevstate) => ({
-      ...prevstate,
-      [event.target.id]: event.target.value,
-    }));
-  };
+  const title = useRef("");
+  const category = useRef("");
+  const amount = useRef("");
+
   const handleForm = (event) => {
     event.preventDefault();
-
+    const expense = {
+      [title.current.id]: title.current.value,
+      [category.current.id]: category.current.value,
+      [amount.current.id]: amount.current.value,
+    };
     setExpenses((prevstate) => [
       ...prevstate,
       { ...expense, id: crypto.randomUUID() },
     ]);
-    setExpense({
-      title: "",
-      category: "",
-      amount: "",
-    });
   };
+
   return (
     <>
       <form className="expense-form" onSubmit={handleForm}>
@@ -33,17 +26,18 @@ export function ExpneseForm({ setExpenses }) {
           <input
             id="title"
             name="title"
-            value={expense.title}
-            onChange={handleChange}
+            ref={title}
+            value={title.current.value}
           />
         </div>
         <div className="input-container">
           <label htmlFor="category">Category</label>
           <select
             className="Dropdown-Category"
+            id="category"
             name="category"
-            value={expense.category}
-            onChange={handleChange}
+            ref={category}
+            value={category.current.value}
           >
             <option value="" hidden>
               All
@@ -60,8 +54,8 @@ export function ExpneseForm({ setExpenses }) {
           <input
             id="amount"
             name="amount"
-            value={expense.amount}
-            onChange={handleChange}
+            ref={amount}
+            value={amount.current.value}
           />
         </div>
         <button className="add-btn">Add</button>
