@@ -10,7 +10,6 @@ export function Select({
   options,
   defaultValue,
 }) {
-  const [Value, setValue] = useState("");
   return (
     <div className="input-container">
       <label htmlFor={id}>{label}</label>
@@ -21,9 +20,11 @@ export function Select({
         value={value}
         onChange={onChange}
       >
-        <option hidden value="">
-          {defaultValue}
-        </option>
+        {defaultValue && (
+          <option value="" hidden>
+            {defaultValue}
+          </option>
+        )}
         {options.map((option, i) => (
           <option key={i} value={option}>
             {option}
