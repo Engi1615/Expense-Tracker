@@ -9,18 +9,40 @@ export function ExpneseForm({ setExpenses }) {
     category: "",
     amount: "",
   });
-  const formValidator = (expense) => {
-    const errorMsg = {};
-    if (!expense.title) {
-      errorMsg.titleErrorMsg = "Title is Requires";
-    }
-    if (!expense.category) {
-      errorMsg.categoryErrorMsg = "Category Required";
-    }
-    if (!expense.amount) {
-      errorMsg.amountErrorMsg = "Amount Required";
-    }
-    return errorMsg;
+
+  const validationConfig = {
+    title: [
+      { required: true, message: "Please enter title" },
+      { minLength: 5, message: "Title should be at least 5 characters long" },
+    ],
+    category: [{ required: true, message: "Please select a category" }],
+    amount: [{ required: true, message: "Please enter an amount" }],
+  };
+
+  const formValidator = (formData) => {
+    const errorsData = {};
+
+    Object.entries(formData).forEach(([key, value]) => {
+      validationConfig[key].some((rule) => {
+        if (rule.required && !value) {
+          errorsData[key] = rule.message;
+          return true;
+        }
+
+        if (rule.minLength && value.length < 5) {
+          errorsData[key] = rule.message;
+          return true;
+        }
+
+        if (rule.pattern && !rule.pattern.test(value)) {
+          errorsData[key] = rule.message;
+          return true;
+        }
+      });
+    });
+
+    setErrorMsg(errorsData);
+    return errorsData;
   };
 
   const handleChange = (event) => {
@@ -30,13 +52,12 @@ export function ExpneseForm({ setExpenses }) {
     }));
     setErrorMsg({});
   };
+
   const handleForm = (event) => {
     event.preventDefault();
-    const errorMsg = formValidator(expense);
-    if (Object.keys(errorMsg).length > 0) {
-      setErrorMsg(errorMsg);
-      return;
-    }
+    const validateResult = formValidator(expense);
+
+    if (Object.keys(validateResult).length) return;
 
     setExpenses((prevstate) => [
       ...prevstate,
@@ -58,7 +79,7 @@ export function ExpneseForm({ setExpenses }) {
           name="title"
           value={expense.title}
           onChange={handleChange}
-          errorMsg={errorMsg.titleErrorMsg}
+          errorMsg={errorMsg.title}
         />
         <Select
           label="category"
@@ -66,7 +87,7 @@ export function ExpneseForm({ setExpenses }) {
           name="category"
           value={expense.category}
           onChange={handleChange}
-          errorMsg={errorMsg.categoryErrorMsg}
+          errorMsg={errorMsg.category}
           options={["grocery", "clothes", "bills", "education", "medicine"]}
           defaultValue="Select Category"
         />
@@ -76,7 +97,7 @@ export function ExpneseForm({ setExpenses }) {
           name="amount"
           value={expense.amount}
           onChange={handleChange}
-          errorMsg={errorMsg.amountErrorMsg}
+          errorMsg={errorMsg.amount}
         />
         <button className="add-btn">Add</button>
       </form>
