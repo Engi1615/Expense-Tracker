@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { Input } from "./Input";
+import { Select } from "./Select";
 
 export function ExpneseForm({ setExpenses }) {
   const [errorMsg, setErrorMsg] = useState({});
@@ -13,7 +15,7 @@ export function ExpneseForm({ setExpenses }) {
       errorMsg.titleErrorMsg = "Title is Requires";
     }
     if (!expense.category) {
-      errorMsg.catrgoryErrorMsg = "Category Required";
+      errorMsg.categoryErrorMsg = "Category Required";
     }
     if (!expense.amount) {
       errorMsg.amountErrorMsg = "Amount Required";
@@ -26,13 +28,11 @@ export function ExpneseForm({ setExpenses }) {
       ...prevstate,
       [event.target.id]: event.target.value,
     }));
+    setErrorMsg({});
   };
   const handleForm = (event) => {
     event.preventDefault();
     const errorMsg = formValidator(expense);
-
-    setErrorMsg(errorMsg);
-
     if (Object.keys(errorMsg).length > 0) {
       setErrorMsg(errorMsg);
       return;
@@ -52,46 +52,32 @@ export function ExpneseForm({ setExpenses }) {
   return (
     <>
       <form className="expense-form" onSubmit={handleForm}>
-        <div className="input-container">
-          <label htmlFor="title">Title</label>
-          <input
-            id="title"
-            name="title"
-            value={expense.title}
-            onChange={handleChange}
-          />
-          <p className="error-Msg">{errorMsg.titleErrorMsg}</p>
-        </div>
-        <div className="input-container">
-          <label htmlFor="category">Category</label>
-          <select
-            className="Dropdown-Category"
-            id="category"
-            name="category"
-            value={expense.category}
-            onChange={handleChange}
-          >
-            <option value="" hidden>
-              All
-            </option>
-            <option value="grocery">Grocery</option>
-            <option value="clothes">Clothes</option>
-            <option value="bills">Bills</option>
-            <option value="education">Education</option>
-            <option value="medicine">Medicine</option>
-          </select>
-          <p className="error-Msg">{errorMsg.catrgoryErrorMsg}</p>
-        </div>
-        <div className="input-container">
-          <label htmlFor="amount">Amount</label>
-          <input
-            id="amount"
-            name="amount"
-            value={expense.amount}
-            onChange={handleChange}
-          />
-          <p className="error-Msg">{errorMsg.amountErrorMsg}</p>
-        </div>
+        <Input
+          label="Title"
+          id="title"
+          name="title"
+          value={expense.title}
+          onChange={handleChange}
+          errorMsg={errorMsg.titleErrorMsg}
+        />
+        <Select
+          label="category"
+          id="category"
+          name="category"
+          value={expense.category}
+          onChange={handleChange}
+          errorMsg={errorMsg.categoryErrorMsg}
+          options={["grocery", "clothes", "bills", "education", "medicine"]}
+          defaultValue="Select Category"
+        />
+        <Input
+          label="Amount"
+          id="amount"
+          name="amount"
+          value={expense.amount}
+          onChange={handleChange}
+          errorMsg={errorMsg.amountErrorMsg}
+        />
         <button className="add-btn">Add</button>
       </form>
     </>
