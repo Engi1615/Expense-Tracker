@@ -6,6 +6,7 @@ import "./App.css";
 
 function App() {
   const [expenses, setExpenses] = useState(ExpenseData);
+  const [editing, setEditing] = useState("");
   const [expense, setExpense] = useState({
     title: "",
     category: "",
@@ -18,11 +19,19 @@ function App() {
         <h1>Track Your Expense</h1>
         <div className="expense-tracker">
           <ExpneseForm
+            expenses={expenses}
             setExpenses={setExpenses}
             expense={expense}
             setExpense={setExpense}
+            editing={editing}
+            setEditing={setEditing}
           />
-          <ExpenseTable Expenses={expenses} setExpenses={setExpenses} />
+          <ExpenseTable
+            Expenses={expenses}
+            setExpenses={setExpenses}
+            setExpense={setExpense}
+            setEditing={setEditing}
+          />
         </div>
       </main>
     </>

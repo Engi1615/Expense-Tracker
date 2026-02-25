@@ -2,7 +2,14 @@ import { useState } from "react";
 import { Input } from "./Input";
 import { Select } from "./Select";
 
-export function ExpneseForm({ setExpenses, setExpense, expense }) {
+export function ExpneseForm({
+  setExpenses,
+  setExpense,
+  expense,
+  editing,
+  expenses,
+  setEditing,
+}) {
   const [errorMsg, setErrorMsg] = useState({});
 
   const validationConfig = {
@@ -21,6 +28,7 @@ export function ExpneseForm({ setExpenses, setExpense, expense }) {
     const errorsData = {};
 
     Object.entries(formData).forEach(([key, value]) => {
+      if (!validationConfig[key]) return;
       validationConfig[key].some((rule) => {
         if (rule.required && !value) {
           errorsData[key] = rule.message;
@@ -57,8 +65,24 @@ export function ExpneseForm({ setExpenses, setExpense, expense }) {
   const handleForm = (event) => {
     event.preventDefault();
     const validateResult = formValidator(expense);
-
     if (Object.keys(validateResult).length) return;
+    if (editing) {
+      setExpenses((prevState) =>
+        prevState.map((singleExpense) =>
+          singleExpense.id === editing
+            ? { ...expense, id: editing }
+            : singleExpense,
+        ),
+      );
+      setEditing("");
+      setExpense({
+        title: "",
+        category: "",
+        amount: "",
+      });
+
+      return;
+    }
 
     setExpenses((prevstate) => [
       ...prevstate,
@@ -100,7 +124,7 @@ export function ExpneseForm({ setExpenses, setExpense, expense }) {
           onChange={handleChange}
           errorMsg={errorMsg.amount}
         />
-        <button className="add-btn">Add</button>
+        <button className="add-btn">{!editing ? "Add" : "Save"}</button>
       </form>
     </>
   );

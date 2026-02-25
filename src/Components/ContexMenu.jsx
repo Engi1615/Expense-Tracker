@@ -4,6 +4,9 @@ export function ContexMenu({
   setExpenses,
   rowId,
   Expense,
+  Expenses,
+  setExpense,
+  setEditing,
 }) {
   if (!contexMenuPosition.left) return;
   return (
@@ -11,7 +14,11 @@ export function ContexMenu({
       <div className="context-menu" style={{ ...contexMenuPosition }}>
         <div
           onClick={() => {
-            set;
+            const findExpense = Expenses.find((singleExpense) => {
+              return singleExpense.id === rowId;
+            });
+            setExpense(findExpense);
+            setEditing(rowId);
             setcontexMenuPosition({});
           }}
         >
