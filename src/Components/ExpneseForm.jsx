@@ -16,7 +16,10 @@ export function ExpneseForm({ setExpenses }) {
       { minLength: 5, message: "Title should be at least 5 characters long" },
     ],
     category: [{ required: true, message: "Please select a category" }],
-    amount: [{ required: true, message: "Please enter an amount" }],
+    amount: [
+      { required: true, message: "Please enter an amount" },
+      { datatype: "Number", message: "Please Enter a valid amount" },
+    ],
   };
 
   const formValidator = (formData) => {
@@ -33,10 +36,13 @@ export function ExpneseForm({ setExpenses }) {
           errorsData[key] = rule.message;
           return true;
         }
+        if (rule.datatype === "Number") {
+          const numericValue = Number(value);
 
-        if (rule.pattern && !rule.pattern.test(value)) {
-          errorsData[key] = rule.message;
-          return true;
+          if (isNaN(numericValue)) {
+            errorsData[key] = rule.message;
+            return true;
+          }
         }
       });
     });
@@ -61,7 +67,7 @@ export function ExpneseForm({ setExpenses }) {
 
     setExpenses((prevstate) => [
       ...prevstate,
-      { ...expense, id: crypto.randomUUID() },
+      { ...expense, amount: Number(expense.amount), id: crypto.randomUUID() },
     ]);
 
     setExpense({
@@ -88,7 +94,7 @@ export function ExpneseForm({ setExpenses }) {
           value={expense.category}
           onChange={handleChange}
           errorMsg={errorMsg.category}
-          options={["grocery", "clothes", "bills", "education", "medicine"]}
+          options={["Grocery", "Clothes", "Bills", "Education", "Medicine"]}
           defaultValue="Select Category"
         />
         <Input
