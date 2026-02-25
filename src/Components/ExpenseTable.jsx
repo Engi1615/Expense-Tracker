@@ -1,9 +1,11 @@
 import { useState } from "react";
+import { ContexMenu } from "./ContexMenu";
 
-export function ExpenseTable({ Expense }) {
+export function ExpenseTable({ Expense, setExpenses }) {
+  const [rowId, setRowId] = useState("");
+  const [contexMenuPosition, setcontexMenuPosition] = useState({});
   const [Category, setCategory] = useState("All");
   const [sort, setSort] = useState(null);
-  console.log(Expense);
 
   const filterdExpese =
     Category === "All"
@@ -23,7 +25,19 @@ export function ExpenseTable({ Expense }) {
 
   return (
     <>
-      <table className="expense-table">
+      <ContexMenu
+        contexMenuPosition={contexMenuPosition}
+        setcontexMenuPosition={setcontexMenuPosition}
+        setExpenses={setExpenses}
+        rowId={rowId}
+        Expense={Expense}
+      />
+      <table
+        className="expense-table"
+        onClick={() => {
+          setcontexMenuPosition({});
+        }}
+      >
         <thead>
           <tr>
             <th>Title</th>
@@ -70,7 +84,17 @@ export function ExpenseTable({ Expense }) {
         </thead>
         <tbody>
           {sortedExpense.map(({ id, title, category, amount }) => (
-            <tr key={id}>
+            <tr
+              key={id}
+              onContextMenu={(e) => {
+                e.preventDefault();
+                setRowId(id);
+                setcontexMenuPosition({
+                  left: e.clientX + 4,
+                  top: e.clientY + 4,
+                });
+              }}
+            >
               <td>{title}</td>
               <td>{category}</td>
               <td>₹{amount}</td>

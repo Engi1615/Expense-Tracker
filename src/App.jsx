@@ -13,7 +13,7 @@ function App() {
         <h1>Track Your Expense</h1>
         <div className="expense-tracker">
           <ExpneseForm setExpenses={setExpenses} />
-          <ExpenseTable Expense={expense} />
+          <ExpenseTable Expense={expense} setExpenses={setExpenses} />
         </div>
       </main>
     </>
