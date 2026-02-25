@@ -2,13 +2,8 @@ import { useState } from "react";
 import { Input } from "./Input";
 import { Select } from "./Select";
 
-export function ExpneseForm({ setExpenses }) {
+export function ExpneseForm({ setExpenses, setExpense, expense }) {
   const [errorMsg, setErrorMsg] = useState({});
-  const [expense, setExpense] = useState({
-    title: "",
-    category: "",
-    amount: "",
-  });
 
   const validationConfig = {
     title: [

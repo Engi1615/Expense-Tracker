@@ -5,15 +5,24 @@ import ExpenseData from "./ExpenseData";
 import "./App.css";
 
 function App() {
-  const [expense, setExpenses] = useState(ExpenseData);
+  const [expenses, setExpenses] = useState(ExpenseData);
+  const [expense, setExpense] = useState({
+    title: "",
+    category: "",
+    amount: "",
+  });
 
   return (
     <>
       <main>
         <h1>Track Your Expense</h1>
         <div className="expense-tracker">
-          <ExpneseForm setExpenses={setExpenses} />
-          <ExpenseTable Expense={expense} setExpenses={setExpenses} />
+          <ExpneseForm
+            setExpenses={setExpenses}
+            expense={expense}
+            setExpense={setExpense}
+          />
+          <ExpenseTable Expenses={expenses} setExpenses={setExpenses} />
         </div>
       </main>
     </>

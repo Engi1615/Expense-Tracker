@@ -11,6 +11,7 @@ export function ContexMenu({
       <div className="context-menu" style={{ ...contexMenuPosition }}>
         <div
           onClick={() => {
+            set;
             setcontexMenuPosition({});
           }}
         >

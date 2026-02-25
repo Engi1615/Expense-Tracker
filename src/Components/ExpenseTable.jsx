@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ContexMenu } from "./ContexMenu";
 
-export function ExpenseTable({ Expense, setExpenses }) {
+export function ExpenseTable({ Expenses, setExpenses }) {
   const [rowId, setRowId] = useState("");
   const [contexMenuPosition, setcontexMenuPosition] = useState({});
   const [Category, setCategory] = useState("All");
@@ -9,8 +9,8 @@ export function ExpenseTable({ Expense, setExpenses }) {
 
   const filterdExpese =
     Category === "All"
-      ? Expense
-      : Expense.filter((e) => e.category === Category);
+      ? Expenses
+      : Expenses.filter((e) => e.category === Category);
   const totalAmount = filterdExpese.reduce((sum, item) => sum + item.amount, 0);
 
   const sortedExpense = [...filterdExpese].sort((a, b) => {
@@ -30,7 +30,7 @@ export function ExpenseTable({ Expense, setExpenses }) {
         setcontexMenuPosition={setcontexMenuPosition}
         setExpenses={setExpenses}
         rowId={rowId}
-        Expense={Expense}
+        Expenses={Expenses}
       />
       <table
         className="expense-table"
