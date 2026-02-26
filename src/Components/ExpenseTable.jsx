@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { ContexMenu } from "./ContexMenu";
+import { useLocalStorage } from "../hooks/useLocalStorage";
 
 export function ExpenseTable({
   Expenses,
@@ -7,7 +8,7 @@ export function ExpenseTable({
   setExpense,
   setEditing,
 }) {
-  const [rowId, setRowId] = useState("");
+  const [rowId, setRowId] = useLocalStorage("rowId", "");
   const [contexMenuPosition, setcontexMenuPosition] = useState({});
   const [Category, setCategory] = useState("All");
   const [sort, setSort] = useState(null);

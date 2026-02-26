@@ -3,7 +3,6 @@ export function ContexMenu({
   setcontexMenuPosition,
   setExpenses,
   rowId,
-  Expense,
   Expenses,
   setExpense,
   setEditing,

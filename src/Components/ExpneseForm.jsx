@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Input } from "./Input";
 import { Select } from "./Select";
+import { useLocalStorage } from "../hooks/useLocalStorage";
 
 export function ExpneseForm({
   setExpenses,
@@ -10,7 +11,7 @@ export function ExpneseForm({
   expenses,
   setEditing,
 }) {
-  const [errorMsg, setErrorMsg] = useState({});
+  const [errorMsg, setErrorMsg] = useLocalStorage("SingleExpense", {});
 
   const validationConfig = {
     title: [
